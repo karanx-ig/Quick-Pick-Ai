@@ -2,13 +2,16 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
-import { Bars3Icon, XMarkIcon, SparklesIcon } from '@heroicons/react/24/outline'
+import { Bars3Icon, XMarkIcon, SparklesIcon, UserCircleIcon } from '@heroicons/react/24/outline'
+import { useAuth } from '../../contexts/AuthContext'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const router = useRouter()
   const pathname = usePathname()
+  const { user, logout } = useAuth()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,6 +31,16 @@ export default function Header() {
   const handleNavigation = (href: string) => {
     router.push(href)
     setIsMenuOpen(false)
+  }
+
+  const handleLogout = async () => {
+    try {
+      await logout()
+      setIsUserMenuOpen(false)
+      router.push('/')
+    } catch (error) {
+      console.error('Logout error:', error)
+    }
   }
 
   const isActive = (href: string) => {
@@ -73,13 +86,83 @@ export default function Header() {
                 {item.name}
               </button>
             ))}
+            
+            {/* Auth Section */}
             <div className="ml-4 pl-4 border-l border-monitor-border">
-              <button 
-                onClick={() => handleNavigation('/')}
-                className="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-6 rounded-xl transition-all duration-200 shadow-monitor-glow hover:shadow-monitor-glow hover:scale-105 active:scale-95"
-              >
-                Get Started
-              </button>
+              {user ? (
+                <div className="relative">
+                  <button
+                    onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                    className="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-primary-600/10 transition-colors"
+                  >
+                    {user.photoURL ? (
+                      <img
+                        src={user.photoURL}
+                        alt={user.displayName || 'User'}
+                        className="w-8 h-8 rounded-full border border-monitor-border"
+                      />
+                    ) : (
+                      <UserCircleIcon className="h-8 w-8 text-monitor-muted" />
+                    )}
+                    <span className="text-monitor-text font-medium">
+                      {user.displayName || 'User'}
+                    </span>
+                  </button>
+
+                  {/* User Dropdown */}
+                  {isUserMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-48 bg-monitor-card border border-monitor-border rounded-xl shadow-monitor-glow py-2">
+                      <div className="px-4 py-2 border-b border-monitor-border">
+                        <p className="text-sm font-medium text-monitor-text">
+                          {user.displayName}
+                        </p>
+                        <p className="text-xs text-monitor-muted">
+                          {user.email}
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setIsUserMenuOpen(false)
+                          handleNavigation('/profile')
+                        }}
+                        className="w-full text-left px-4 py-2 text-sm text-monitor-muted hover:text-monitor-text hover:bg-monitor-surface transition-colors"
+                      >
+                        Profile
+                      </button>
+                      <button
+                        onClick={() => {
+                          setIsUserMenuOpen(false)
+                          handleNavigation('/wishlist')
+                        }}
+                        className="w-full text-left px-4 py-2 text-sm text-monitor-muted hover:text-monitor-text hover:bg-monitor-surface transition-colors"
+                      >
+                        Wishlist
+                      </button>
+                      <button
+                        onClick={handleLogout}
+                        className="w-full text-left px-4 py-2 text-sm text-monitor-error hover:bg-monitor-surface transition-colors"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="flex items-center space-x-3">
+                  <button 
+                    onClick={() => handleNavigation('/login')}
+                    className="text-monitor-muted hover:text-primary-400 font-medium transition-colors"
+                  >
+                    Sign In
+                  </button>
+                  <button 
+                    onClick={() => handleNavigation('/register')}
+                    className="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-6 rounded-xl transition-all duration-200 shadow-monitor-glow hover:shadow-monitor-glow hover:scale-105 active:scale-95"
+                  >
+                    Sign Up
+                  </button>
+                </div>
+              )}
             </div>
           </nav>
 
@@ -115,13 +198,51 @@ export default function Header() {
                   {item.name}
                 </button>
               ))}
+              
+              {/* Mobile Auth Section */}
               <div className="pt-2 border-t border-monitor-border">
-                <button 
-                  onClick={() => handleNavigation('/')}
-                  className="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
-                >
-                  Get Started
-                </button>
+                {user ? (
+                  <div className="space-y-2">
+                    <div className="px-4 py-2">
+                      <p className="text-sm font-medium text-monitor-text">
+                        {user.displayName}
+                      </p>
+                      <p className="text-xs text-monitor-muted">
+                        {user.email}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => {
+                        setIsMenuOpen(false)
+                        handleNavigation('/profile')
+                      }}
+                      className="w-full text-left px-4 py-3 text-monitor-muted hover:text-monitor-text hover:bg-primary-600/10 rounded-xl transition-colors"
+                    >
+                      Profile
+                    </button>
+                    <button
+                      onClick={handleLogout}
+                      className="w-full text-left px-4 py-3 text-monitor-error hover:bg-primary-600/10 rounded-xl transition-colors"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <button 
+                      onClick={() => handleNavigation('/login')}
+                      className="w-full text-left px-4 py-3 text-monitor-muted hover:text-primary-400 hover:bg-primary-600/10 rounded-xl transition-colors"
+                    >
+                      Sign In
+                    </button>
+                    <button 
+                      onClick={() => handleNavigation('/register')}
+                      className="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
+                    >
+                      Sign Up
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>

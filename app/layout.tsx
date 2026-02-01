@@ -2,6 +2,7 @@ import './globals.css'
 import { Inter } from 'next/font/google'
 import Footer from './components/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
+import { AuthProvider } from '../contexts/AuthContext'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -30,10 +31,12 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.className} antialiased bg-monitor-bg text-monitor-text`}>
         <ErrorBoundary>
-          <div className="min-h-screen bg-gradient-to-br from-monitor-bg via-dark-900 to-monitor-surface">
-            {children}
-            <Footer />
-          </div>
+          <AuthProvider>
+            <div className="min-h-screen bg-gradient-to-br from-monitor-bg via-dark-900 to-monitor-surface">
+              {children}
+              <Footer />
+            </div>
+          </AuthProvider>
         </ErrorBoundary>
       </body>
     </html>
