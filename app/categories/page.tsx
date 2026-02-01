@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import Header from '../components/Header'
 import { 
   DevicePhoneMobileIcon,
@@ -16,7 +17,13 @@ import {
 } from '@heroicons/react/24/outline'
 
 const CategoriesPage = () => {
+  const router = useRouter()
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+
+  const handleNavigation = (path: string) => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push(path)
+  }
 
   const categories = [
     {
@@ -134,7 +141,7 @@ const CategoriesPage = () => {
       <Header />
       
       {/* Hero Section - Removed timeout animation */}
-      <div className="pt-20 pb-16 bg-gradient-to-br from-monitor-bg via-monitor-surface to-dark-900 text-monitor-text relative overflow-hidden">
+      <div className="pt-20 pb-16 bg-gradient-to-br from-monitor-bg via-monitor-surface to-monitor-card text-monitor-text relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary-500/10 rounded-full blur-3xl animate-pulse-soft"></div>
           <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-monitor-accent/10 rounded-full blur-3xl animate-pulse-soft"></div>
@@ -238,7 +245,10 @@ const CategoriesPage = () => {
                         </div>
                       </div>
                     </div>
-                    <button className="w-full mt-6 bg-primary-600 text-white py-3 rounded-xl hover:bg-primary-700 transition-colors font-semibold shadow-monitor-glow">
+                    <button 
+                      onClick={() => handleNavigation('/categories')}
+                      className="w-full mt-6 bg-primary-600 text-white py-3 rounded-xl hover:bg-primary-700 transition-colors font-semibold shadow-monitor-glow"
+                    >
                       Explore {category.name}
                     </button>
                   </div>
@@ -258,7 +268,10 @@ const CategoriesPage = () => {
           <p className="text-xl text-primary-100 mb-8">
             Use our AI-powered search to find products across all categories with Indian pricing
           </p>
-          <button className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-primary-50 transition-all duration-200 shadow-monitor-glow hover:scale-105">
+          <button 
+            onClick={() => handleNavigation('/')}
+            className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-primary-50 transition-all duration-200 shadow-monitor-glow hover:scale-105"
+          >
             Start AI Search
           </button>
         </div>

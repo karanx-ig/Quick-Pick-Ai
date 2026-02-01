@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { ChevronLeftIcon, StarIcon, CheckIcon, XMarkIcon } from '@heroicons/react/24/solid'
 
 interface Product {
@@ -20,6 +21,12 @@ interface ComparisonViewProps {
 }
 
 export default function ComparisonView({ products, onBack }: ComparisonViewProps) {
+  const router = useRouter()
+
+  const handleNavigation = (path: string) => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push(path)
+  }
   const comparisonData = [
     { label: 'Price', key: 'price', type: 'currency' },
     { label: 'AI Score', key: 'score', type: 'score' },
@@ -49,11 +56,11 @@ export default function ComparisonView({ products, onBack }: ComparisonViewProps
   }
 
   return (
-    <div className="min-h-screen bg-monitor-surface py-8">
+    <div className="min-h-screen bg-monitor-bg py-8">
       <div className="max-w-7xl mx-auto px-4">
         <button
           onClick={onBack}
-          className="flex items-center text-primary-400 hover:text-primary-300 mb-8 px-4 py-2 rounded-lg hover:bg-monitor-card/50 transition-all duration-200"
+          className="flex items-center text-primary-400 hover:text-primary-300 mb-8 px-4 py-2 rounded-lg hover:bg-monitor-card/50 transition-all duration-200 border border-monitor-border bg-monitor-card/30"
         >
           <ChevronLeftIcon className="h-6 w-6 mr-1" />
           Back to recommendations
@@ -192,10 +199,16 @@ export default function ComparisonView({ products, onBack }: ComparisonViewProps
                   {products.map((product) => (
                     <td key={product.id} className="p-6">
                       <div className="space-y-3">
-                        <button className="w-full bg-primary-600 text-white py-2 px-4 rounded-lg hover:bg-primary-700 transition-colors shadow-monitor-glow">
+                        <button 
+                          onClick={() => handleNavigation('/checkout')}
+                          className="w-full bg-primary-600 text-white py-2 px-4 rounded-lg hover:bg-primary-700 transition-colors shadow-monitor-glow"
+                        >
                           Buy Now
                         </button>
-                        <button className="w-full border border-monitor-border text-monitor-muted py-2 px-4 rounded-lg hover:bg-monitor-card/50 hover:text-monitor-text transition-colors">
+                        <button 
+                          onClick={() => handleNavigation('/product-details')}
+                          className="w-full border border-monitor-border text-monitor-muted py-2 px-4 rounded-lg hover:bg-monitor-card/50 hover:text-monitor-text transition-colors"
+                        >
                           View Details
                         </button>
                       </div>
@@ -219,7 +232,10 @@ export default function ComparisonView({ products, onBack }: ComparisonViewProps
             <p className="text-monitor-muted mb-4">
               Based on your preferences and our analysis, this product offers the best overall value.
             </p>
-            <button className="bg-monitor-success text-white px-8 py-3 rounded-lg font-semibold hover:bg-monitor-success/90 transition-colors shadow-monitor-glow">
+            <button 
+              onClick={() => handleNavigation('/checkout')}
+              className="bg-monitor-success text-white px-8 py-3 rounded-lg font-semibold hover:bg-monitor-success/90 transition-colors shadow-monitor-glow"
+            >
               Choose This Product
             </button>
           </div>

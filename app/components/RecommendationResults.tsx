@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { ChevronLeftIcon, StarIcon, CheckIcon } from '@heroicons/react/24/solid'
 import { HeartIcon, ShareIcon } from '@heroicons/react/24/outline'
 
@@ -33,7 +34,13 @@ interface RecommendationResultsProps {
 }
 
 export default function RecommendationResults({ recommendations, onCompare, onBack }: RecommendationResultsProps) {
+  const router = useRouter()
   const [selectedForComparison, setSelectedForComparison] = useState<number[]>([])
+
+  const handleNavigation = (path: string) => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push(path)
+  }
 
   const toggleComparison = (productId: number) => {
     setSelectedForComparison(prev => 
@@ -56,12 +63,12 @@ export default function RecommendationResults({ recommendations, onCompare, onBa
   }
 
   return (
-    <div className="min-h-screen bg-monitor-surface py-8">
+    <div className="min-h-screen bg-monitor-bg py-8">
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex items-center justify-between mb-8">
           <button
             onClick={onBack}
-            className="flex items-center text-primary-400 hover:text-primary-300 px-4 py-2 rounded-lg hover:bg-monitor-card/50 transition-all duration-200"
+            className="flex items-center text-primary-400 hover:text-primary-300 px-4 py-2 rounded-lg hover:bg-monitor-card/50 transition-all duration-200 border border-monitor-border bg-monitor-card/30"
           >
             <ChevronLeftIcon className="h-6 w-6 mr-1" />
             Back to preferences
@@ -246,10 +253,16 @@ export default function RecommendationResults({ recommendations, onCompare, onBa
                       >
                         {selectedForComparison.includes(product.id) ? 'Remove from Compare' : 'Add to Compare'}
                       </button>
-                      <button className="bg-secondary-600 text-white px-6 py-2 rounded-lg hover:bg-secondary-700 transition-colors">
+                      <button 
+                        onClick={() => handleNavigation('/product-details')}
+                        className="bg-secondary-600 text-white px-6 py-2 rounded-lg hover:bg-secondary-700 transition-colors"
+                      >
                         View Details
                       </button>
-                      <button className="bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-primary-700 transition-colors">
+                      <button 
+                        onClick={() => handleNavigation('/checkout')}
+                        className="bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-primary-700 transition-colors"
+                      >
                         Buy Now
                       </button>
                     </div>

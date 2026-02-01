@@ -72,11 +72,11 @@ export default function PreferenceForm({ category, searchQuery, onSubmit, onBack
   }
 
   return (
-    <div className="min-h-screen bg-monitor-surface py-8">
+    <div className="min-h-screen bg-monitor-bg py-8">
       <div className="max-w-4xl mx-auto px-4">
         <button
           onClick={onBack}
-          className="flex items-center text-primary-400 hover:text-primary-300 mb-8 px-4 py-2 rounded-lg hover:bg-monitor-card/50 transition-all duration-200"
+          className="flex items-center text-primary-400 hover:text-primary-300 mb-8 px-4 py-2 rounded-lg hover:bg-monitor-card/50 transition-all duration-200 border border-monitor-border bg-monitor-card/30"
         >
           <ChevronLeftIcon className="h-6 w-6 mr-1" />
           Back to search

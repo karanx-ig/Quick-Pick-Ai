@@ -1,6 +1,7 @@
 'use client'
 
 import Header from '../components/Header'
+import { useRouter } from 'next/navigation'
 import { 
   SparklesIcon,
   HeartIcon,
@@ -13,6 +14,12 @@ import {
 } from '@heroicons/react/24/outline'
 
 export default function AboutPage() {
+  const router = useRouter()
+
+  const handleNavigation = (path: string) => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push(path)
+  }
   const values = [
     {
       icon: LightBulbIcon,
@@ -49,30 +56,30 @@ export default function AboutPage() {
 
   const team = [
     {
-      name: 'Arjun Sharma',
+      name: 'Karan Kishore',
       role: 'CEO & Co-Founder',
-      image: 'https://via.placeholder.com/150x150',
+      image: 'https://via.placeholder.com/160x160',
       bio: 'Former Amazon engineer with 8+ years in e-commerce and AI.',
       gradient: 'from-blue-500 to-purple-500'
     },
     {
-      name: 'Priya Patel',
+      name: 'Admin 2',
       role: 'CTO & Co-Founder',
-      image: 'https://via.placeholder.com/150x150',
+      image: 'https://via.placeholder.com/160x160',
       bio: 'AI researcher from IIT Delhi, specializing in recommendation systems.',
       gradient: 'from-green-500 to-teal-500'
     },
     {
-      name: 'Rahul Kumar',
+      name: 'Employee',
       role: 'Head of Product',
-      image: 'https://via.placeholder.com/150x150',
+      image: 'https://via.placeholder.com/160x160',
       bio: 'Product strategist with experience at Flipkart and Paytm.',
       gradient: 'from-orange-500 to-red-500'
     },
     {
-      name: 'Sneha Gupta',
+      name: 'Employee 2',
       role: 'Head of Design',
-      image: 'https://via.placeholder.com/150x150',
+      image: 'https://via.placeholder.com/160x160',
       bio: 'UX designer passionate about creating delightful user experiences.',
       gradient: 'from-pink-500 to-purple-500'
     }
@@ -116,7 +123,7 @@ export default function AboutPage() {
       <Header />
       
       {/* Hero Section */}
-      <div className="pt-20 pb-16 bg-gradient-to-br from-monitor-bg via-monitor-surface to-dark-900 text-monitor-text relative overflow-hidden">
+      <div className="pt-20 pb-16 bg-gradient-to-br from-monitor-bg via-monitor-surface to-monitor-card text-monitor-text relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary-500/10 rounded-full blur-3xl animate-pulse-soft"></div>
           <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-monitor-accent/10 rounded-full blur-3xl animate-pulse-soft"></div>
@@ -369,10 +376,16 @@ export default function AboutPage() {
             Be part of the revolution that's making online shopping smarter for millions of Indians
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-primary-50 transition-all duration-200 shadow-monitor-glow hover:scale-105">
+            <button 
+              onClick={() => handleNavigation('/categories')}
+              className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-primary-50 transition-all duration-200 shadow-monitor-glow hover:scale-105"
+            >
               Start Shopping Smart
             </button>
-            <button className="bg-monitor-card/20 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-2xl border border-monitor-border hover:bg-monitor-card/30 transition-all duration-200">
+            <button 
+              onClick={() => handleNavigation('/register')}
+              className="bg-monitor-card/20 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-2xl border border-monitor-border hover:bg-monitor-card/30 transition-all duration-200"
+            >
               Join Our Team
             </button>
           </div>

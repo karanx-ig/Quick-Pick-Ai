@@ -24,6 +24,7 @@ export default function Header() {
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Categories', href: '/categories' },
+    { name: 'Price Compare', href: '/price-comparison' },
     { name: 'How it Works', href: '/how-it-works' },
     { name: 'About', href: '/about' },
   ]
@@ -31,6 +32,8 @@ export default function Header() {
   const handleNavigation = (href: string) => {
     router.push(href)
     setIsMenuOpen(false)
+    // Scroll to top when navigating
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleLogout = async () => {
@@ -60,8 +63,12 @@ export default function Header() {
             onClick={() => handleNavigation('/')}
             className="flex items-center space-x-2 hover:scale-105 transition-transform duration-200"
           >
-            <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-primary-500 to-monitor-accent rounded-xl shadow-monitor-glow">
-              <SparklesIcon className="h-7 w-7 text-white" />
+            <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-primary-500 to-monitor-accent rounded-xl shadow-monitor-glow overflow-hidden p-1">
+              <img 
+                src="/LOGO.1.png" 
+                alt="Smart-Buy AI Logo" 
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <h1 className="text-xl font-bold bg-gradient-to-r from-primary-400 to-monitor-accent bg-clip-text text-transparent">

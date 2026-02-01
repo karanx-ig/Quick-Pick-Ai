@@ -1,12 +1,19 @@
 'use client'
 
-import { SparklesIcon, ChartBarIcon, ShieldCheckIcon, LightBulbIcon, PlayIcon } from '@heroicons/react/24/outline'
+import { SparklesIcon, ChartBarIcon, ShieldCheckIcon, LightBulbIcon, PlayIcon, ArrowsUpDownIcon } from '@heroicons/react/24/outline'
+import { useRouter } from 'next/navigation'
 
 export default function Hero() {
+  const router = useRouter()
+
+  const handleNavigation = (path: string) => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push(path)
+  }
   return (
     <div className="relative overflow-hidden">
       {/* Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-br from-monitor-bg via-dark-900 to-monitor-surface"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-monitor-bg via-monitor-surface to-monitor-card"></div>
       
       {/* Animated Background Shapes */}
       <div className="absolute inset-0 overflow-hidden">
@@ -38,17 +45,22 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20 animate-slide-up">
-            <button className="group bg-primary-600 hover:bg-primary-700 text-white font-semibold px-10 py-5 rounded-2xl transition-all duration-300 shadow-monitor-glow hover:shadow-monitor-glow hover:scale-110 active:scale-95 flex items-center space-x-3">
-              <span>Start Shopping Smart</span>
-              <SparklesIcon className="h-6 w-6 group-hover:rotate-12 transition-transform duration-300" />
-            </button>
-            <button className="group bg-monitor-card/50 backdrop-blur-sm text-monitor-text font-semibold px-10 py-5 rounded-2xl border border-monitor-border hover:bg-monitor-card/70 transition-all duration-300 flex items-center space-x-3">
-              <PlayIcon className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-              <span>Watch Demo</span>
-            </button>
-          </div>
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20 animate-slide-up">
+                <button 
+                  onClick={() => handleNavigation('/categories')}
+                  className="group bg-primary-600 hover:bg-primary-700 text-white font-semibold px-10 py-5 rounded-2xl transition-all duration-300 shadow-monitor-glow hover:shadow-monitor-glow hover:scale-110 active:scale-95 flex items-center space-x-3"
+                >
+                  <span>Start Shopping Smart</span>
+                  <SparklesIcon className="h-6 w-6 group-hover:rotate-12 transition-transform duration-300" />
+                </button>
+                <button 
+                  onClick={() => handleNavigation('/price-comparison')}
+                  className="group bg-monitor-card/50 backdrop-blur-sm text-monitor-text font-semibold px-10 py-5 rounded-2xl border border-monitor-border hover:bg-monitor-card/70 transition-all duration-300 flex items-center space-x-3"
+                >
+                  <ArrowsUpDownIcon className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
+                  <span>Compare Prices</span>
+                </button>
+              </div>
 
           {/* Feature Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-20 animate-slide-up">

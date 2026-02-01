@@ -15,8 +15,8 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
   const [userPreferences, setUserPreferences] = useState(null)
-  const [recommendations, setRecommendations] = useState([])
-  const [selectedProducts, setSelectedProducts] = useState([])
+  const [recommendations, setRecommendations] = useState<any[]>([])
+  const [selectedProducts, setSelectedProducts] = useState<any[]>([])
 
   const handleCategorySelect = (category: string) => {
     setSelectedCategory(category)
@@ -155,7 +155,7 @@ export default function Home() {
           </div>
 
           {/* Monitor-style Features Dashboard */}
-          <div className="bg-monitor-bg py-20">
+          <div className="bg-monitor-surface py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-16">
                 <h2 className="text-3xl font-bold text-monitor-text mb-4">
@@ -356,7 +356,7 @@ export default function Home() {
       )}
 
       {currentStep === 'preferences' && (
-        <div className="animate-slide-up pt-20 bg-monitor-surface min-h-screen">
+        <div className="animate-slide-up pt-20 bg-monitor-bg min-h-screen">
           <PreferenceForm 
             category={selectedCategory}
             searchQuery={searchQuery}
@@ -367,7 +367,7 @@ export default function Home() {
       )}
 
       {currentStep === 'results' && (
-        <div className="animate-slide-up pt-20 bg-monitor-surface min-h-screen">
+        <div className="animate-slide-up pt-20 bg-monitor-bg min-h-screen">
           <RecommendationResults 
             recommendations={recommendations}
             onCompare={handleCompareProducts}
@@ -377,7 +377,7 @@ export default function Home() {
       )}
 
       {currentStep === 'comparison' && (
-        <div className="animate-slide-up pt-20 bg-monitor-surface min-h-screen">
+        <div className="animate-slide-up pt-20 bg-monitor-bg min-h-screen">
           <ComparisonView 
             products={selectedProducts}
             onBack={() => setCurrentStep('results')}

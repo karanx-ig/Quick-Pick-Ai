@@ -2,7 +2,15 @@ interface CategorySelectorProps {
   onCategorySelect: (category: string) => void
 }
 
+import { useRouter } from 'next/navigation'
+
 export default function CategorySelector({ onCategorySelect }: CategorySelectorProps) {
+  const router = useRouter()
+
+  const handleBrowseAll = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push('/categories')
+  }
   const categories = [
     {
       id: 'electronics',
@@ -123,7 +131,10 @@ export default function CategorySelector({ onCategorySelect }: CategorySelectorP
           <p className="text-monitor-muted text-sm mb-4">
             Can't find what you're looking for?
           </p>
-          <button className="bg-monitor-card hover:bg-monitor-card/70 text-monitor-text border border-monitor-border px-6 py-3 rounded-xl transition-all duration-200 hover:scale-105">
+          <button 
+            onClick={handleBrowseAll}
+            className="bg-monitor-card hover:bg-monitor-card/70 text-monitor-text border border-monitor-border px-6 py-3 rounded-xl transition-all duration-200 hover:scale-105"
+          >
             Browse All Categories
           </button>
         </div>

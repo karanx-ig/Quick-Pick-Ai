@@ -1,6 +1,7 @@
 'use client'
 
 import Header from '../components/Header'
+import { useRouter } from 'next/navigation'
 import { 
   MagnifyingGlassIcon,
   CogIcon,
@@ -11,6 +12,12 @@ import {
 } from '@heroicons/react/24/outline'
 
 export default function HowItWorksPage() {
+  const router = useRouter()
+
+  const handleNavigation = (path: string) => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push(path)
+  }
   const steps = [
     {
       id: 1,
@@ -293,7 +300,10 @@ export default function HowItWorksPage() {
           <p className="text-xl text-primary-100 mb-8">
             Join thousands of users who make better purchasing decisions with AI
           </p>
-          <button className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-primary-50 transition-all duration-200 shadow-monitor-glow hover:scale-105">
+          <button 
+            onClick={() => handleNavigation('/categories')}
+            className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-primary-50 transition-all duration-200 shadow-monitor-glow hover:scale-105"
+          >
             Start Your Smart Shopping Journey
           </button>
         </div>

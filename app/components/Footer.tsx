@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { 
   SparklesIcon,
   HeartIcon,
@@ -9,10 +10,20 @@ import {
 } from '@heroicons/react/24/outline'
 
 export default function Footer() {
+  const router = useRouter()
+
+  const handleNavigation = (path: string) => {
+    if (path.startsWith('#') || path.startsWith('http')) {
+      return // Skip navigation for hash links and external links
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push(path)
+  }
   const footerLinks = {
     product: [
       { name: 'How it Works', href: '/how-it-works' },
       { name: 'Categories', href: '/categories' },
+      { name: 'Price Compare', href: '/price-comparison' },
       { name: 'AI Technology', href: '#' },
       { name: 'Pricing', href: '#' },
     ],
@@ -44,7 +55,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-gradient-to-br from-monitor-bg via-monitor-surface to-dark-900 text-monitor-text border-t border-monitor-border">
+    <footer className="bg-gradient-to-br from-monitor-bg via-monitor-surface to-monitor-card text-monitor-text border-t border-monitor-border">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
@@ -77,12 +88,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerLinks.product.map((link) => (
                 <li key={link.name}>
-                  <a 
-                    href={link.href}
-                    className="text-monitor-muted hover:text-primary-400 transition-colors duration-200 text-sm"
+                  <button 
+                    onClick={() => handleNavigation(link.href)}
+                    className="text-monitor-muted hover:text-primary-400 transition-colors duration-200 text-sm text-left"
                   >
                     {link.name}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -94,12 +105,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <a 
-                    href={link.href}
-                    className="text-monitor-muted hover:text-primary-400 transition-colors duration-200 text-sm"
+                  <button 
+                    onClick={() => handleNavigation(link.href)}
+                    className="text-monitor-muted hover:text-primary-400 transition-colors duration-200 text-sm text-left"
                   >
                     {link.name}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -111,12 +122,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerLinks.support.map((link) => (
                 <li key={link.name}>
-                  <a 
-                    href={link.href}
-                    className="text-monitor-muted hover:text-primary-400 transition-colors duration-200 text-sm"
+                  <button 
+                    onClick={() => handleNavigation(link.href)}
+                    className="text-monitor-muted hover:text-primary-400 transition-colors duration-200 text-sm text-left"
                   >
                     {link.name}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -128,12 +139,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerLinks.categories.map((link) => (
                 <li key={link.name}>
-                  <a 
-                    href={link.href}
-                    className="text-monitor-muted hover:text-primary-400 transition-colors duration-200 text-sm"
+                  <button 
+                    onClick={() => handleNavigation(link.href)}
+                    className="text-monitor-muted hover:text-primary-400 transition-colors duration-200 text-sm text-left"
                   >
                     {link.name}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>

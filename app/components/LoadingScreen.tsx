@@ -14,7 +14,7 @@ export default function LoadingScreen({ message = "Analyzing Your Preferences" }
   ]
 
   return (
-    <div className="min-h-screen bg-monitor-surface flex items-center justify-center">
+    <div className="min-h-screen bg-monitor-bg flex items-center justify-center">
       <div className="text-center max-w-md mx-auto px-4">
         {/* Main loading animation */}
         <div className="relative mb-8">
